@@ -11,7 +11,7 @@ const solveDoubt = async(req , res)=>{
        
         async function main() {
         const response = await ai.models.generateContent({
-        model: "gemini-2.5-flash",
+        model: "gemini-3.6-flash",
         contents: messages,
         config: {
         systemInstruction: `
@@ -93,6 +93,14 @@ Remember: Your goal is to help users learn and understand DSA concepts through t
       
     }
     catch(err){
+        if (err.message && err.message.includes("429 Too Many Requests")) {
+            console.error("AI Chat Error: Quota exceeded or too many requests to Gemini API.");
+            return res.status(429).json({
+                message: "AI Chatbot is currently busy or out of quota. Please try again later!"
+            });
+        }
+        
+        console.error("AI Chat Error:", err.message || err);
         res.status(500).json({
             message: "Internal server error"
         });

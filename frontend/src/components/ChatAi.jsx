@@ -38,9 +38,10 @@ function ChatAi({problem}) {
             }]);
         } catch (error) {
             console.error("API Error:", error);
+            const errorMessage = error.response?.data?.message || "Error from AI Chatbot";
             setMessages(prev => [...prev, { 
                 role: 'model', 
-                parts:[{text: "Error from AI Chatbot"}]
+                parts:[{text: errorMessage}]
             }]);
         }
     };
